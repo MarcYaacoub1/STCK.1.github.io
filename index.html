@@ -945,6 +945,93 @@ html[lang=ar] .cs2 {
   width: 22px;
   height: 22px;
 }
+.credit {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+.jwrap {
+  max-width: 720px;
+  margin: 0 auto;
+}
+.fgrid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0 16px;
+  margin-top: 30px;
+}
+.fgrid .full {
+  grid-column: 1/-1;
+}
+.fgrid .fld {
+  min-width: 0;
+}
+.fld em {
+  font-style: normal;
+  opacity: .7;
+  margin-inline-start: 6px;
+}
+select.f {
+  font-size: 1em;
+  font-weight: 400;
+}
+textarea {
+  background: var(--bg);
+  border: 1px solid var(--line);
+  border-radius: 0;
+  padding: 12px;
+  width: 100%;
+  resize: vertical;
+  font: inherit;
+  color: inherit;
+}
+textarea:focus {
+  outline: 1px solid var(--acc);
+  border-color: var(--acc);
+}
+.chk {
+  display: flex;
+  gap: 12px;
+  align-items: flex-start;
+  padding: 14px;
+  border: 1px solid var(--line);
+  cursor: pointer;
+  margin: 6px 0 10px;
+}
+.chk input {
+  width: 20px;
+  height: 20px;
+  margin: 2px 0 0;
+  flex: none;
+  accent-color: var(--acc);
+  padding: 0;
+}
+.bad input,
+.bad select,
+.bad textarea,
+.chk.bad {
+  border-color: var(--acc);
+  border-width: 2px;
+}
+.msg {
+  color: var(--acc);
+  font-size: .85em;
+}
+.jact {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+  margin-top: 18px;
+}
+.jact .btn {
+  flex: 1;
+  min-width: 200px;
+  text-align: center;
+}
+@media (max-width: 420px) {
+  .fgrid {
+    grid-template-columns: 1fr;
+  }
+}
 @media (hover: hover) and (pointer: fine) {
   nav a:hover {
     color: var(--acc);
@@ -975,10 +1062,6 @@ html[lang=ar] .cs2 {
     outline-color: var(--acc);
   }
 }
-.credit {
-  text-decoration: underline;
-  text-underline-offset: 3px;
-}
 </style>
 </head>
 <body>
@@ -996,6 +1079,8 @@ var LIVE = false;
 var LAUNCH = new Date("2026-12-10T18:00:00+02:00");
 
 var WA = "201200827181";
+
+var EMAIL = "";
 
 var IG = "https://www.instagram.com/stck1.eg";
 
@@ -1227,6 +1312,11 @@ var FEE = [40, 40, 60];
 
 var TIP = { en: "Ask me", ar: "اسألني" };
 
+var JF = {
+  en: { t: "Apply to join", lead: "We’re taking a limited number of Egyptian brands for the first drops. Fill the form and we’ll review it and reach you on WhatsApp.", brand: "Brand name", bph: "Your brand name", ig: "Instagram", igph: "@handle or link", tt: "TikTok", ttph: "@handle", web: "Website", webph: "example.com", opt: "optional", cat: "Category", pick: "Choose", cats: ["Streetwear", "Basics and tees", "Outerwear", "Bottoms", "Accessories", "Other"], num: "Number of products", nums: ["1 – 10", "11 – 30", "31 – 100", "100+"], city: "City", cityph: "Cairo", avg: "Average price (EGP)", avgs: ["Under 500", "500 – 1000", "1000 – 2000", "Over 2000"], wa: "WhatsApp number", waph: "01xxxxxxxxx", about: "About the brand", aph: "What you make, who buys it, what makes you different. Two lines is enough.", agree: "I agree that STCK.1 reviews my brand and contacts me on WhatsApp. I’ll send product photos on the same number.", send: "Send on WhatsApp", mail: "Send by email", e: { req: "Required", wa: "Enter a valid Egyptian mobile number", agree: "Please confirm to continue" }, doneT: "One last tap", doneS: "WhatsApp opened with your application. Hit send there and we’ve got it.", doneM: "Your email app opened with the application. Hit send and we’ve got it.", ref: "Reference", openW: "Open WhatsApp again", openM: "Open email again", newb: "Apply with another brand" },
+  ar: { t: "قدّم براندك", lead: "بنجمع عدد محدود من البراندات المصرية لأول دروب. املا الفورم وهنراجع البراند ونكلمك على واتساب.", brand: "اسم البراند", bph: "اسم براندك", ig: "إنستجرام", igph: "@handle أو اللينك", tt: "تيك توك", ttph: "@handle", web: "الموقع", webph: "example.com", opt: "اختياري", cat: "الفئة", pick: "اختار", cats: ["ستريت وير", "بيزيك وتيشيرتات", "جاكتات", "بناطيل", "إكسسوارات", "حاجة تانية"], num: "عدد المنتجات", nums: ["1 – 10", "11 – 30", "31 – 100", "أكتر من 100"], city: "المحافظة", cityph: "القاهرة", avg: "متوسط السعر (ج.م)", avgs: ["أقل من 500", "500 – 1000", "1000 – 2000", "أكتر من 2000"], wa: "رقم واتساب", waph: "01xxxxxxxxx", about: "كلمة عن البراند", aph: "بتعملوا إيه، ومين عميلكم، وإيه اللي يميزكم. سطرين كفاية.", agree: "أوافق إن STCK.1 تراجع البراند وتكلمني على واتساب. هبعت صور المنتجات على نفس الرقم.", send: "ابعت على واتساب", mail: "ابعت على الإيميل", e: { req: "مطلوب", wa: "اكتب رقم موبايل مصري صح", agree: "لازم توافق عشان تكمل" }, doneT: "لمسة أخيرة", doneS: "واتساب اتفتح بالطلب. دوس إرسال هناك وخلاص وصلنا.", doneM: "الإيميل اتفتح بالطلب. دوس إرسال وخلاص وصلنا.", ref: "رقم الطلب", openW: "افتح واتساب تاني", openM: "افتح الإيميل", newb: "قدّم براند تاني" }
+};
+
 var ICI = '<svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true"><rect x="3" y="3" width="18" height="18" rx="5.5"/><circle cx="12" cy="12" r="4.2"/><circle cx="17.4" cy="6.6" r="1.1" fill="currentColor" stroke="none"/></svg>', ICT = '<svg viewBox="0 0 24 24" width="26" height="26" fill="currentColor" aria-hidden="true"><path d="M12.525.02c1.31-.02 2.61-.01 3.91-.02.08 1.53.63 3.09 1.75 4.17 1.12 1.11 2.7 1.62 4.24 1.79v4.03c-1.44-.05-2.89-.35-4.2-.97-.57-.26-1.1-.59-1.62-.93-.01 2.92.01 5.84-.02 8.75-.08 1.4-.54 2.79-1.35 3.94-1.31 1.92-3.58 3.17-5.91 3.21-1.43.08-2.86-.31-4.08-1.03-2.02-1.19-3.44-3.37-3.65-5.71-.02-.5-.03-1-.01-1.49.18-1.9 1.12-3.72 2.58-4.96 1.66-1.44 3.98-2.13 6.15-1.72.02 1.48-.04 2.96-.04 4.44-.99-.32-2.15-.23-3.02.37-.63.41-1.11 1.04-1.36 1.75-.21.51-.15 1.07-.14 1.61.24 1.64 1.82 3.02 3.5 2.87 1.12-.01 2.19-.66 2.77-1.61.19-.33.4-.67.41-1.06.1-1.79.06-3.57.07-5.36.01-4.03-.01-8.05.02-12.07z"/></svg>';
 
 var ICS = '<svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="10.5" cy="10.5" r="6.5"/><path d="M15.5 15.5L21 21"/></svg>', ICC = '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 3h3l2.4 12.2a2 2 0 0 0 2 1.6h8.2a2 2 0 0 0 2-1.5L21.5 8H6"/><circle cx="9.5" cy="20.5" r="1.4"/><circle cx="17.5" cy="20.5" r="1.4"/></svg>';
@@ -1282,7 +1372,10 @@ var S = {
   q: "",
   ai: null,
   note: "",
-  tried: ""
+  tried: "",
+  jf: {},
+  je: {},
+  jdone: null
 };
 
 var hist = [], bctx = "", SMP;
@@ -1665,6 +1758,72 @@ function pw() {
 }
 
 
+function jv(k) {
+  return S.jf[k] || "";
+}
+
+function jinput(id, ph, x) {
+  return '<input id="' + id + '" placeholder="' + ph + '" value="' + esc(jv(id)) + '" ' + (x || "") + ">";
+}
+
+function jselect(id, list, ph) {
+  var h = '<select class="f" id="' + id + '"><option value="">' + ph + "</option>";
+  list.forEach(function(x, i) {
+    h += '<option value="' + i + '"' + (jv(id) === "" + i ? " selected" : "") + ">" + x + "</option>";
+  });
+  return h + "</select>";
+}
+
+function jfield(id, label, inner, cls) {
+  var m = S.je[id];
+  return '<div class="fld' + (cls || "") + (m ? " bad" : "") + '"><label for="' + id + '">' + label + "</label>" + inner + (m ? '<small class="msg">' + m + "</small>" : "") + "</div>";
+}
+
+function jform() {
+  var j = JF[S.lang], d = S.jdone;
+  if (d) return '<section class="sec" id="jdone"><div class="wrap jwrap"><h2 style="font-size:clamp(2.2rem,6vw,4rem)">' + j.doneT + '</h2><p class="sub">' + (d.mail ? j.doneM : j.doneS) + '</p><p class="muted">' + j.ref + ": <b>" + d.ref + '</b></p><p style="display:flex;gap:12px;flex-wrap:wrap"><a class="btn" href="' + d.url + '" target="_blank" rel="noopener">' + (d.mail ? j.openM : j.openW) + '</a><button class="btn ghost" data-jnew>' + j.newb + "</button></p></div></section>";
+  var o = " <em>" + j.opt + "</em>", h = '<section class="sec" id="apply"><div class="wrap jwrap"><h2 style="font-size:clamp(2.2rem,6vw,4rem)">' + j.t + '</h2><p class="sub">' + j.lead + '</p><div class="fgrid">' + jfield("j1", j.brand, jinput("j1", j.bph), " full") + jfield("j2", j.ig, jinput("j2", j.igph, 'dir="ltr"'), " full") + jfield("j3", j.tt + o, jinput("j3", j.ttph, 'dir="ltr"')) + jfield("j4", j.web + o, jinput("j4", j.webph, 'dir="ltr"')) + jfield("j5", j.cat, jselect("j5", j.cats, j.pick)) + jfield("j6", j.num, jselect("j6", j.nums, j.pick)) + jfield("j7", j.city, jinput("j7", j.cityph)) + jfield("j8", j.avg, jselect("j8", j.avgs, j.pick)) + jfield("j9", j.wa, jinput("j9", j.waph, 'dir="ltr" inputmode="tel"'), " full") + jfield("j10", j.about, '<textarea id="j10" rows="4" placeholder="' + j.aph + '">' + esc(jv("j10")) + "</textarea>", " full") + '</div><label class="chk' + (S.je.jc ? " bad" : "") + '"><input type="checkbox" id="jc"' + (S.jf.jc ? " checked" : "") + "><span>" + j.agree + "</span></label>" + (S.je.jc ? '<small class="msg">' + S.je.jc + "</small>" : "") + '<div class="jact"><button class="btn" data-jsend>' + j.send + "</button>" + (EMAIL ? '<button class="btn ghost" data-jmail>' + j.mail + "</button>" : "") + "</div></div></section>";
+  return h;
+}
+
+function jcheck() {
+  var j = JF[S.lang], f = S.jf, e = {};
+  ["j1", "j2", "j5"].forEach(function(k) {
+    if (!f[k] || !String(f[k]).trim()) e[k] = j.e.req;
+  });
+  if (!/^(\+?20|0)?1[0125]\d{8}$/.test((f.j9 || "").replace(/[\s-]/g, ""))) e.j9 = j.e.wa;
+  if (!f.jc) e.jc = j.e.agree;
+  S.je = e;
+  return !Object.keys(e).length;
+}
+
+function jmsg() {
+  var f = S.jf, J = JF.en, d = new Date(), p = function(n) {
+    return (n < 10 ? "0" : "") + n;
+  }, ref = "STCK-" + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + "-" + Math.random().toString(36).slice(2, 6).toUpperCase(), g = function(k) {
+    return (f[k] || "").trim() || "-";
+  }, c = function(k, l) {
+    return f[k] ? l[+f[k]] : "-";
+  };
+  return { ref, text: ["New brand application", "Ref: " + ref, "", "Brand: " + g("j1"), "Instagram: " + g("j2"), "TikTok: " + g("j3"), "Website: " + g("j4"), "Category: " + c("j5", J.cats), "Products: " + c("j6", J.nums), "City: " + g("j7"), "Avg price (EGP): " + c("j8", J.avgs), "WhatsApp: " + g("j9"), "", "About:", g("j10"), "", "Page language: " + S.lang].join("\n") };
+}
+
+function jin(e) {
+  var t = e.target, id = t.id;
+  if (!/^j(\d+|c)$/.test(id)) return;
+  S.jf[id] = t.type == "checkbox" ? t.checked : t.value;
+  if (S.je[id]) {
+    delete S.je[id];
+    var b = t.closest(".fld,.chk");
+    if (b) {
+      b.classList.remove("bad");
+      var m = b.querySelector(".msg") || (b.nextElementSibling && b.nextElementSibling.classList.contains("msg") ? b.nextElementSibling : null);
+      if (m) m.remove();
+    }
+  }
+}
+
+
 function cdBoxes() {
   var t = L();
   return '<div class="cd">' + ["d", "h", "m", "s"].map(function(k) {
@@ -1702,7 +1861,7 @@ function join() {
     return "<li>" + g + "</li>";
   }).join("") + '</ul></div><div><h2 style="font-size:clamp(1.8rem,4vw,2.8rem)">' + t.foundT + '</h2><p class="sub">' + t.foundS + '</p></div></div></div></section><section class="sec"><div class="wrap"><h2 style="font-size:clamp(1.8rem,4vw,2.8rem)">' + t.stepT + '</h2><div class="steps">' + t.steps.map(function(s, i) {
     return "<div><b>" + (i + 1) + "</b><h3>" + s[0] + '</h3><p class="muted">' + s[1] + "</p></div>";
-  }).join("") + '</div></div></section><section class="sec"><div class="wrap" style="max-width:560px;margin:0 auto"><div class="fld"><label>' + t.bn + '</label><input id="f1"></div><div class="fld"><label>' + t.igh + '</label><input id="f2" dir="ltr" placeholder="@"></div><div class="fld"><label>' + t.ph + '</label><input id="f3" dir="ltr" inputmode="tel"></div><div class="fld"><label>' + t.cf + '</label><input id="f4"></div><button class="btn" id="fs" style="width:100%">' + t.send + "</button></div></section>";
+  }).join("") + "</div></div></section>" + jform();
 }
 
 function tick() {
@@ -1752,7 +1911,7 @@ function render() {
     return '<a href="#' + n[0] + '">' + n[1] + "</a>";
   }).join("") + '<a href="#join" class="pill solid" style="color:#111">' + t.join + "</a>";
   $("lang").textContent = S.lang == "ar" ? "EN" : "عربي";
-  $("foot").innerHTML = t.foot + ' \u00b7 <a class="credit" href="https://web-prime0.vercel.app/" target="_blank" rel="noopener">' + (S.lang == "ar" ? "تنفيذ" : "Built by") + " web.prime</a>";
+  $("foot").innerHTML = t.foot + ' · <a class="credit" href="https://web-prime0.vercel.app/" target="_blank" rel="noopener">' + (S.lang == "ar" ? "تنفيذ" : "Built by") + " web.prime</a>";
   $("fsoc").innerHTML = socials();
   $("sbtn").innerHTML = ICS;
   $("sbtn").setAttribute("aria-label", S.lang == "ar" ? "بحث" : "Search");
@@ -1815,18 +1974,6 @@ document.addEventListener("click", function(e) {
     }
     render();
     return;
-  }
-  if (e.target.id == "fs") {
-    var v = ["f1", "f2", "f3", "f4"].map(function(i) {
-      return $(i).value.trim();
-    });
-    if (!v[0] || !v[2]) {
-      ["f1", "f3"].forEach(function(i) {
-        if (!$(i).value.trim()) $(i).style.borderColor = "#F3EFE4";
-      });
-      return;
-    }
-    window.open(wa(L().wab + "\nBrand: " + v[0] + "\nInstagram: " + v[1] + "\nMobile: " + v[2] + "\nSells: " + v[3]), "_blank", "noopener");
   }
 });
 
@@ -1978,6 +2125,36 @@ document.addEventListener("click", function(e) {
       if (i) i.focus({ preventScroll: true });
     }, 700);
   }
+});
+
+JF.en.nums[3] = "100+";
+
+document.addEventListener("input", jin);
+
+document.addEventListener("change", jin);
+
+document.addEventListener("click", function(e) {
+  var b = e.target.closest("[data-jsend],[data-jmail],[data-jnew]");
+  if (!b) return;
+  if (b.hasAttribute("data-jnew")) {
+    S.jdone = null;
+    S.jf = {};
+    S.je = {};
+    render();
+    return;
+  }
+  if (!jcheck()) {
+    render();
+    var bad = document.querySelector(".bad");
+    if (bad) bad.scrollIntoView({ block: "center" });
+    return;
+  }
+  var m = jmsg(), mail = b.hasAttribute("data-jmail"), u = mail ? "mailto:" + EMAIL + "?subject=" + encodeURIComponent("Brand application " + m.ref) + "&body=" + encodeURIComponent(m.text) : wa(m.text);
+  window.open(u, "_blank", "noopener");
+  S.jdone = { ref: m.ref, url: u, mail };
+  render();
+  var d = $("jdone");
+  if (d) d.scrollIntoView();
 });
 
 
